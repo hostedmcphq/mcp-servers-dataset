@@ -1,59 +1,61 @@
 # MCP servers dataset
 
-An open dataset of **32,561 MCP servers**, **66,434 agent skills** and **5,982 Claude Code plugins**, with automated security checks, exported from [HostedMCP](https://hostedmcp.org) on 2026-11-28.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24615901.svg)](https://doi.org/10.5281/zenodo.24615901)
 
-Every row links to its page on [hostedmcp.org](https://hostedmcp.org), where you find the install config for Claude Code, Cursor, VS Code, Codex and other clients, and the full checks report. Also on Hugging Face: [hostedmcp/mcp-servers-dataset](https://huggingface.co/datasets/hostedmcp/mcp-servers-dataset) (the same rows as JSON Lines, with a viewer).
+An open dataset of **32,702 MCP servers**, **67,410 agent skills** and **6,120 Claude Code plugins**, with automated security checks, exported from [HostedMCP](https://hostedmcp.org) on 2026-11-29.
+
+Every row links to its page on [hostedmcp.org](https://hostedmcp.org), where you find the install config for Claude Code, Cursor, VS Code, Codex and other clients, and the full checks report. Also on Hugging Face: [hostedmcp/mcp-servers-dataset](https://huggingface.co/datasets/hostedmcp/mcp-servers-dataset) (the same rows as JSON Lines, with a viewer). The same files on [Kaggle](https://www.kaggle.com/datasets/hostedmcp/mcp-servers-dataset), and every month on [Zenodo](https://doi.org/10.5281/zenodo.24615901) with a DOI for citing.
 
 | File | Rows | What |
 |---|---|---|
-| `data/servers.json` | 32,561 | [MCP servers](https://hostedmcp.org/servers) from the MCP Registry, GitHub, npm and PyPI |
-| `data/skills.json` | 66,434 | [Agent Skills](https://hostedmcp.org/skills) (folders with a SKILL.md) from public GitHub repositories |
-| `data/plugins.json` | 5,982 | [Claude Code plugins](https://hostedmcp.org/plugins) from public marketplaces |
+| `data/servers.json` | 32,702 | [MCP servers](https://hostedmcp.org/servers) from the MCP Registry, GitHub, npm and PyPI |
+| `data/skills.json` | 67,410 | [Agent Skills](https://hostedmcp.org/skills) (folders with a SKILL.md) from public GitHub repositories |
+| `data/plugins.json` | 6,120 | [Claude Code plugins](https://hostedmcp.org/plugins) from public marketplaces |
 
 Only listings that pass HostedMCP's quality bar are included (an indexable page: enriched, with enough content, not a duplicate). The full catalog tracks more; the monthly [State of MCP](https://hostedmcp.org/learn/state-of-mcp) report has numbers on the whole ecosystem, month by month.
 
 ## At a glance
 
 - 776 servers are published by the vendor of the product (`official`).
-- 13,054 servers are Verified: automated checks score 80 or more, at least 60 points checked, public repository, no high-severity finding. [How the checks work](https://hostedmcp.org/about/verification), and the [MCP security report](https://hostedmcp.org/reports/mcp-security).
-- 10,540 servers (32%) can be used remotely over HTTP. Browse them at [hostedmcp.org/remote](https://hostedmcp.org/remote).
+- 13,127 servers are Verified: automated checks score 80 or more, at least 60 points checked, public repository, no high-severity finding. [How the checks work](https://hostedmcp.org/about/verification), and the [MCP security report](https://hostedmcp.org/reports/mcp-security).
+- 10,651 servers (33%) can be used remotely over HTTP. Browse them at [hostedmcp.org/remote](https://hostedmcp.org/remote).
 
 Servers by category:
 
 | Category | Servers |
 |---|---|
-| [developer-tools](https://hostedmcp.org/categories/developer-tools) | 7,826 |
-| [automation](https://hostedmcp.org/categories/automation) | 4,827 |
-| [productivity](https://hostedmcp.org/categories/productivity) | 4,288 |
-| [search-web](https://hostedmcp.org/categories/search-web) | 2,426 |
-| [finance-data](https://hostedmcp.org/categories/finance-data) | 2,287 |
-| [security](https://hostedmcp.org/categories/security) | 1,853 |
-| [ai-models](https://hostedmcp.org/categories/ai-models) | 1,101 |
-| [docs-knowledge](https://hostedmcp.org/categories/docs-knowledge) | 899 |
-| [devops-infra](https://hostedmcp.org/categories/devops-infra) | 869 |
-| [communication](https://hostedmcp.org/categories/communication) | 791 |
-| [crm-marketing](https://hostedmcp.org/categories/crm-marketing) | 677 |
-| [browser-automation](https://hostedmcp.org/categories/browser-automation) | 660 |
+| [developer-tools](https://hostedmcp.org/categories/developer-tools) | 7,844 |
+| [automation](https://hostedmcp.org/categories/automation) | 4,833 |
+| [productivity](https://hostedmcp.org/categories/productivity) | 4,294 |
+| [search-web](https://hostedmcp.org/categories/search-web) | 2,437 |
+| [finance-data](https://hostedmcp.org/categories/finance-data) | 2,305 |
+| [security](https://hostedmcp.org/categories/security) | 1,862 |
+| [ai-models](https://hostedmcp.org/categories/ai-models) | 1,113 |
+| [docs-knowledge](https://hostedmcp.org/categories/docs-knowledge) | 912 |
+| [devops-infra](https://hostedmcp.org/categories/devops-infra) | 875 |
+| [communication](https://hostedmcp.org/categories/communication) | 793 |
+| [crm-marketing](https://hostedmcp.org/categories/crm-marketing) | 684 |
+| [browser-automation](https://hostedmcp.org/categories/browser-automation) | 659 |
 
 Most starred:
 
 | Server | Stars | Category |
 |---|---|---|
-| [REA](https://hostedmcp.org/servers/morluto/rea) | 480,333 | developer-tools |
-| [browser-use](https://hostedmcp.org/servers/browser-use/browser-use) | 122,186 | browser-automation |
-| [labelhead-artist-momentum](https://hostedmcp.org/servers/paperclipai/paperclip) | 117,461 | automation |
-| [gemini-cli](https://hostedmcp.org/servers/google-gemini/gemini-cli) | 109,219 | developer-tools |
-| [Scrapling MCP Server](https://hostedmcp.org/servers/d4vinci/scrapling) | 106,116 | browser-automation |
-| [Time](https://hostedmcp.org/servers/modelcontextprotocol/time) | 92,292 | developer-tools |
-| [Git](https://hostedmcp.org/servers/modelcontextprotocol/git) | 92,292 | version-control |
-| [Memory](https://hostedmcp.org/servers/modelcontextprotocol/memory) | 92,292 | vector-memory |
-| [Fetch](https://hostedmcp.org/servers/modelcontextprotocol/fetch) | 92,292 | browser-automation |
-| [Sequential Thinking](https://hostedmcp.org/servers/modelcontextprotocol/sequential-thinking) | 92,292 | ai-models |
-| [Filesystem](https://hostedmcp.org/servers/modelcontextprotocol/filesystem) | 92,292 | filesystem |
-| [Everything](https://hostedmcp.org/servers/modelcontextprotocol/everything) | 92,292 | developer-tools |
-| [servers](https://hostedmcp.org/servers/modelcontextprotocol/servers) | 92,292 | developer-tools |
-| [World Monitor](https://hostedmcp.org/servers/koala73/worldmonitor) | 91,243 | search-web |
-| [HyperFrames by HeyGen](https://hostedmcp.org/servers/heygen-com/hyperframes) | 91,130 | automation |
+| [REA](https://hostedmcp.org/servers/morluto/rea) | 481,516 | developer-tools |
+| [browser-use](https://hostedmcp.org/servers/browser-use/browser-use) | 122,263 | browser-automation |
+| [labelhead-artist-momentum](https://hostedmcp.org/servers/paperclipai/paperclip) | 117,681 | automation |
+| [gemini-cli](https://hostedmcp.org/servers/google-gemini/gemini-cli) | 109,272 | developer-tools |
+| [Scrapling MCP Server](https://hostedmcp.org/servers/d4vinci/scrapling) | 106,588 | browser-automation |
+| [Fetch](https://hostedmcp.org/servers/modelcontextprotocol/fetch) | 92,309 | search-web |
+| [Time](https://hostedmcp.org/servers/modelcontextprotocol/time) | 92,309 | developer-tools |
+| [Git](https://hostedmcp.org/servers/modelcontextprotocol/git) | 92,309 | version-control |
+| [Memory](https://hostedmcp.org/servers/modelcontextprotocol/memory) | 92,309 | vector-memory |
+| [Fetch](https://hostedmcp.org/servers/modelcontextprotocol/server-fetch) | 92,309 | search-web |
+| [Memory](https://hostedmcp.org/servers/modelcontextprotocol/server-memory) | 92,309 | ai-models |
+| [Git](https://hostedmcp.org/servers/modelcontextprotocol/server-git) | 92,309 | version-control |
+| [Sequential Thinking](https://hostedmcp.org/servers/modelcontextprotocol/sequential-thinking) | 92,309 | ai-models |
+| [Filesystem](https://hostedmcp.org/servers/modelcontextprotocol/filesystem) | 92,309 | filesystem |
+| [Filesystem](https://hostedmcp.org/servers/modelcontextprotocol/server-filesystem) | 92,309 | filesystem |
 
 ## Fields
 
@@ -100,6 +102,6 @@ Credit line, ready to paste: `Data: HostedMCP (https://hostedmcp.org)`. Or a bad
   author = {HostedMCP},
   year   = {2026},
   url    = {https://hostedmcp.org},
-  note   = {Exported 2026-11-28, https://huggingface.co/datasets/hostedmcp/mcp-servers-dataset}
+  note   = {Exported 2026-11-29, https://huggingface.co/datasets/hostedmcp/mcp-servers-dataset}
 }
 ```
