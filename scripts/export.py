@@ -79,8 +79,10 @@ def export(db: D1) -> tuple[list[dict], list[dict], list[dict]]:
     skills = by_quality(paged(db, f"""x.id, x.slug_owner o, x.slug_name n, x.name, x.repo_url, x.path, x.summary_en, {primary("skill", "x")} category, x.license,
         x.stars, x.allowed_tools, x.is_official, x.is_verified, x.scan_score, x.last_commit_at, x.updated_at, x.quality_score""",
         "skills", "+x.indexable = 1 and +x.status = 'active' and x.canonical_id is null"))
+    # The plugins file is documented as Claude Code plugins from marketplaces (ADR-72): a row that is only a Gemini CLI
+    # extension has no marketplace and stays out until the dataset gets a host column.
     plugins = by_quality(paged(db, """x.id, x.slug_owner o, x.slug_name n, x.name, x.marketplace_repo, x.marketplace_name, x.summary_en, x.category, x.license,
-        x.stars, x.version, x.updated_at, x.quality_score""", "plugins", "+x.indexable = 1 and +x.status = 'active'"))
+        x.stars, x.version, x.updated_at, x.quality_score""", "plugins", "+x.indexable = 1 and +x.status = 'active' and +x.host_claude = 1"))
 
     def checks_url(kind, r):
         return None if r["scan_score"] is None else f"{SITE}/{kind}/{r['o']}/{r['n']}/checks"
